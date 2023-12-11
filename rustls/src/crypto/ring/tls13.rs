@@ -72,6 +72,25 @@ pub(crate) static TLS13_AES_128_GCM_SHA256_INTERNAL: &Tls13CipherSuite = &Tls13C
     )),
 };
 
+/// The TLS1.3 ciphersuite TLS13_ECDHE_SM2_WITH_AES_128_GCM_SM3
+pub static TLS13_ECDHE_SM2_WITH_SM3: SupportedCipherSuite =
+    SupportedCipherSuite::Tls13(TLS13_ECDHE_SM2_WITH_SM3_INTERNAL);
+
+pub(crate) static TLS13_ECDHE_SM2_WITH_SM3_INTERNAL: &Tls13CipherSuite = &Tls13CipherSuite {
+    common: CipherSuiteCommon {
+        suite: CipherSuite::TLS13_ECDHE_SM2_SM3,
+        hash_provider: &super::hash::SM3_256,
+        confidentiality_limit: 1 << 23,
+        integrity_limit: 1 << 52,
+    },
+    hkdf_provider: &RingHkdf(hkdf::HKDF_SM3_256, hmac::HMAC_SM3_256),
+    aead_alg: &Aes128GcmAead(AeadAlgorithm(&aead::SM4_CFB)),
+    quic: Some(&super::quic::KeyBuilder(
+        &aead::AES_128_GCM,
+        &aead::quic::AES_128,
+    )),
+};
+
 struct Chacha20Poly1305Aead(AeadAlgorithm);
 
 impl Tls13AeadAlgorithm for Chacha20Poly1305Aead {

@@ -8,6 +8,8 @@ use alloc::boxed::Box;
 
 pub(crate) static SHA256: Hash = Hash(&digest::SHA256, HashAlgorithm::SHA256);
 pub(crate) static SHA384: Hash = Hash(&digest::SHA384, HashAlgorithm::SHA384);
+#[cfg(feature = "ring")]
+pub(crate) static SM3_256: Hash = Hash(&digest::SM3_256, HashAlgorithm::SM3);
 
 pub(crate) struct Hash(&'static digest::Algorithm, HashAlgorithm);
 

@@ -9,6 +9,7 @@ use alloc::boxed::Box;
 pub(crate) static HMAC_SHA256: Hmac = Hmac(&ring_like::hmac::HMAC_SHA256);
 #[cfg(feature = "tls12")]
 pub(crate) static HMAC_SHA384: Hmac = Hmac(&ring_like::hmac::HMAC_SHA384);
+pub(crate) static HMAC_SM3_256: Hmac = Hmac(&ring_like::hmac::HMAC_SM3_256);
 #[cfg(test)]
 #[allow(dead_code)] // only for TLS1.2 prf test
 pub(crate) static HMAC_SHA512: Hmac = Hmac(&ring_like::hmac::HMAC_SHA512);

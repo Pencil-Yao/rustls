@@ -12,4 +12,7 @@ rustls = { path = "../rustls", features = [ "logging" ]}
 [dev-dependencies]
 hickory-resolver = { version = "0.24", features = ["dns-over-https-rustls", "webpki-roots"] }
 regex = "1.0"
-ring = "0.17"
+
+[dev-dependencies.ring]
+git = "https://github.com/Pencil-Yao/ring"
+branch = "231205-smx"

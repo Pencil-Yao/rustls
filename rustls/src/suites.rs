@@ -244,6 +244,14 @@ pub enum ConnectionTrafficSecrets {
         /// Initialization vector
         iv: Iv,
     },
+
+    /// Secrets for the SM4_CFB AEAD algorithm
+    Sm4Cfb {
+        /// AEAD Key
+        key: AeadKey,
+        /// Initialization vector
+        iv: Iv,
+    },
 }
 
 #[cfg(all(test, feature = "ring"))]

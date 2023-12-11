@@ -38,6 +38,16 @@ pub fn default_provider() -> CryptoProvider {
     }
 }
 
+/// set `ciphersuites` only `SM2_SM3 TLS` protocol
+pub fn set_sm_cs(provider: &mut CryptoProvider) {
+    let suites = &[
+        tls13::TLS13_ECDHE_SM2_WITH_SM3,
+        #[cfg(feature = "tls12")]
+        tls12::TLS_ECDHE_SM2_WITH_SM3,
+    ];
+    provider.cipher_suites = suites.to_vec();
+}
+
 /// Default crypto provider.
 #[derive(Debug)]
 struct Ring;
@@ -73,6 +83,7 @@ pub static ALL_CIPHER_SUITES: &[SupportedCipherSuite] = &[
     tls13::TLS13_AES_256_GCM_SHA384,
     tls13::TLS13_AES_128_GCM_SHA256,
     tls13::TLS13_CHACHA20_POLY1305_SHA256,
+    tls13::TLS13_ECDHE_SM2_WITH_SM3,
     // TLS1.2 suites
     #[cfg(feature = "tls12")]
     tls12::TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,
@@ -86,6 +97,8 @@ pub static ALL_CIPHER_SUITES: &[SupportedCipherSuite] = &[
     tls12::TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,
     #[cfg(feature = "tls12")]
     tls12::TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256,
+    #[cfg(feature = "tls12")]
+    tls12::TLS_ECDHE_SM2_WITH_SM3,
 ];
 
 /// All defined cipher suites supported by *ring* appear in this module.
@@ -95,9 +108,11 @@ pub mod cipher_suite {
         TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256, TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,
         TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256, TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,
         TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384, TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256,
+        TLS_ECDHE_SM2_WITH_SM3,
     };
     pub use super::tls13::{
         TLS13_AES_128_GCM_SHA256, TLS13_AES_256_GCM_SHA384, TLS13_CHACHA20_POLY1305_SHA256,
+        TLS13_ECDHE_SM2_WITH_SM3,
     };
 }
 
