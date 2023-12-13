@@ -64,7 +64,7 @@ pub fn any_ecdsa_type(der: &PrivateKeyDer<'_>) -> Result<Arc<dyn SigningKey>, Er
     // if der is 256bit raw data, key import always true
     if let Ok(ecdsa_sm2p256) = EcdsaSigningKey::new(
         der,
-        SignatureScheme::ECDSA_SM2P256_SM3,
+        SignatureScheme::SM2P256_SIG_SM3,
         &signature::ECDSA_SM2P256_SM3_ASN1_SIGNING,
     ) {
         return Ok(Arc::new(ecdsa_sm2p256));

@@ -170,6 +170,7 @@ enum_builder! {
         brainpoolp512r1 => 0x001c,
         X25519 => 0x001d,
         X448 => 0x001e,
+        sm2 => 0x0029,
         arbitrary_explicit_prime_curves => 0xff01,
         arbitrary_explicit_char2_curves => 0xff02
     }
@@ -186,6 +187,7 @@ enum_builder! {
         secp521r1 => 0x0019,
         X25519 => 0x001d,
         X448 => 0x001e,
+        sm2 => 0x0029,
         FFDHE2048 => 0x0100,
         FFDHE3072 => 0x0101,
         FFDHE4096 => 0x0102,

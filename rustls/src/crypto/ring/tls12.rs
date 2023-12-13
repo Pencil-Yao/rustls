@@ -116,7 +116,7 @@ pub static TLS_ECDHE_SM2_WITH_SM3: SupportedCipherSuite =
             integrity_limit: 1 << 52,
         },
         kx: KeyExchangeAlgorithm::ECDHE,
-        sign: &[SignatureScheme::ECDSA_SM2P256_SM3],
+        sign: &[SignatureScheme::SM2P256_SIG_SM3],
         aead_alg: &SM4_CFB,
         prf_provider: &PrfUsingHmac(&super::hmac::HMAC_SM3_256),
     });
@@ -126,7 +126,7 @@ static TLS12_ECDSA_SCHEMES: &[SignatureScheme] = &[
     SignatureScheme::ECDSA_NISTP521_SHA512,
     SignatureScheme::ECDSA_NISTP384_SHA384,
     SignatureScheme::ECDSA_NISTP256_SHA256,
-    SignatureScheme::ECDSA_SM2P256_SM3,
+    SignatureScheme::SM2P256_SIG_SM3,
 ];
 
 static TLS12_RSA_SCHEMES: &[SignatureScheme] = &[

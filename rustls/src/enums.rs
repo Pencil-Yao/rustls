@@ -297,6 +297,8 @@ enum_builder! {
         TLS_DHE_DSS_WITH_CAMELLIA_256_CBC_SHA256 => 0x00c3,
         TLS_DHE_RSA_WITH_CAMELLIA_256_CBC_SHA256 => 0x00c4,
         TLS_DH_anon_WITH_CAMELLIA_256_CBC_SHA256 => 0x00c5,
+        TLS_SM4_GCM_SM3 => 0x00c6,
+        TLS_SM4_CCM_SM3 => 0x00c7,
         TLS_EMPTY_RENEGOTIATION_INFO_SCSV => 0x00ff,
         TLS13_AES_128_GCM_SHA256 => 0x1301,
         TLS13_AES_256_GCM_SHA384 => 0x1302,
@@ -506,7 +508,7 @@ enum_builder! {
         ECDSA_NISTP384_SHA384 => 0x0503,
         RSA_PKCS1_SHA512 => 0x0601,
         ECDSA_NISTP521_SHA512 => 0x0603,
-        ECDSA_SM2P256_SM3 => 0x0708,
+        SM2P256_SIG_SM3 => 0x0708,
         RSA_PSS_SHA256 => 0x0804,
         RSA_PSS_SHA384 => 0x0805,
         RSA_PSS_SHA512 => 0x0806,
@@ -528,7 +530,7 @@ impl SignatureScheme {
             Self::ECDSA_NISTP256_SHA256
             | Self::ECDSA_NISTP384_SHA384
             | Self::ECDSA_NISTP521_SHA512
-            | Self::ECDSA_SM2P256_SM3 => SignatureAlgorithm::ECDSA,
+            | Self::SM2P256_SIG_SM3 => SignatureAlgorithm::ECDSA,
             _ => SignatureAlgorithm::Unknown(0),
         }
     }
@@ -545,7 +547,7 @@ impl SignatureScheme {
             *self,
             Self::ECDSA_NISTP384_SHA384
                 | Self::ECDSA_NISTP256_SHA256
-                | Self::ECDSA_SM2P256_SM3
+                | Self::SM2P256_SIG_SM3
                 | Self::RSA_PSS_SHA512
                 | Self::RSA_PSS_SHA384
                 | Self::RSA_PSS_SHA256
