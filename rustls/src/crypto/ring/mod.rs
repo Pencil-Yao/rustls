@@ -124,6 +124,7 @@ static SUPPORTED_SIG_ALGS: WebPkiSupportedAlgorithms = WebPkiSupportedAlgorithms
         webpki_algs::ECDSA_P256_SHA384,
         webpki_algs::ECDSA_P384_SHA256,
         webpki_algs::ECDSA_P384_SHA384,
+        webpki_algs::ECDSA_SM2P256_SM3,
         webpki_algs::ED25519,
         webpki_algs::RSA_PSS_2048_8192_SHA256_LEGACY_KEY,
         webpki_algs::RSA_PSS_2048_8192_SHA384_LEGACY_KEY,
@@ -174,6 +175,10 @@ static SUPPORTED_SIG_ALGS: WebPkiSupportedAlgorithms = WebPkiSupportedAlgorithms
             SignatureScheme::RSA_PKCS1_SHA256,
             &[webpki_algs::RSA_PKCS1_2048_8192_SHA256],
         ),
+        (
+            SignatureScheme::SM2P256_SIG_SM3,
+            &[webpki_algs::ECDSA_SM2P256_SM3],
+        ),
     ],
 };
 
@@ -183,6 +188,8 @@ static SUPPORTED_SIG_ALGS: WebPkiSupportedAlgorithms = WebPkiSupportedAlgorithms
 pub mod kx_group {
     pub use super::kx::SECP256R1;
     pub use super::kx::SECP384R1;
+    #[cfg(feature = "ring")]
+    pub use super::kx::SM2P256;
     pub use super::kx::X25519;
 }
 

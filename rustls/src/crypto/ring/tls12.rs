@@ -401,6 +401,7 @@ fn gcm_iv(write_iv: &[u8], explicit: &[u8]) -> Iv {
     Iv::new(iv)
 }
 
+#[allow(non_camel_case_types)]
 pub(crate) struct SM4_CFB;
 
 impl Tls12AeadAlgorithm for SM4_CFB {

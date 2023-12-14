@@ -70,8 +70,21 @@ pub static SECP384R1: &dyn SupportedKxGroup = &KxGroup {
     agreement_algorithm: &agreement::ECDH_P384,
 };
 
+/// Ephemeral ECDH on sm2p256
+#[cfg(feature = "ring")]
+pub static SM2P256: &dyn SupportedKxGroup = &KxGroup {
+    name: NamedGroup::sm2,
+    agreement_algorithm: &agreement::ECDH_SM2P256,
+};
+
 /// A list of all the key exchange groups supported by rustls.
-pub static ALL_KX_GROUPS: &[&dyn SupportedKxGroup] = &[X25519, SECP256R1, SECP384R1];
+pub static ALL_KX_GROUPS: &[&dyn SupportedKxGroup] = &[
+    X25519,
+    SECP256R1,
+    SECP384R1,
+    #[cfg(feature = "ring")]
+    SM2P256,
+];
 
 /// An in-progress key exchange.  This has the algorithm,
 /// our private key, and our public key.
