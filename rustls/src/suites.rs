@@ -245,8 +245,8 @@ pub enum ConnectionTrafficSecrets {
         iv: Iv,
     },
 
-    /// Secrets for the SM4_CFB AEAD algorithm
-    Sm4Cfb {
+    /// Secrets for the SM4_GCM AEAD algorithm
+    Sm4Gcm {
         /// AEAD Key
         key: AeadKey,
         /// Initialization vector

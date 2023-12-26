@@ -1,6 +1,6 @@
 use crate::crypto::cipher::{
-    make_tls12_aad, make_tls13_aad, AeadKey, Iv, KeyBlockShape, MessageDecrypter, MessageEncrypter,
-    Nonce, Tls12AeadAlgorithm, UnsupportedOperationError, NONCE_LEN,
+    make_tls12_aad, AeadKey, Iv, KeyBlockShape, MessageDecrypter, MessageEncrypter, Nonce,
+    Tls12AeadAlgorithm, UnsupportedOperationError, NONCE_LEN,
 };
 use crate::crypto::tls12::PrfUsingHmac;
 use crate::crypto::KeyExchangeAlgorithm;
@@ -106,27 +106,11 @@ pub static TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384: SupportedCipherSuite =
         prf_provider: &PrfUsingHmac(&super::hmac::HMAC_SHA384),
     });
 
-/// The TLS1.2 ciphersuite TLS_ECDHE_SM4_WITH_AES_128_GCM_SM3
-pub static TLS_ECDHE_SM2_WITH_SM3: SupportedCipherSuite =
-    SupportedCipherSuite::Tls12(&Tls12CipherSuite {
-        common: CipherSuiteCommon {
-            suite: CipherSuite::TLS_ECDHE_SM2_WITH_SM3,
-            hash_provider: &super::hash::SM3_256,
-            confidentiality_limit: 1 << 23,
-            integrity_limit: 1 << 52,
-        },
-        kx: KeyExchangeAlgorithm::ECDHE,
-        sign: &[SignatureScheme::SM2P256_SIG_SM3],
-        aead_alg: &SM4_CFB,
-        prf_provider: &PrfUsingHmac(&super::hmac::HMAC_SM3_256),
-    });
-
 static TLS12_ECDSA_SCHEMES: &[SignatureScheme] = &[
     SignatureScheme::ED25519,
     SignatureScheme::ECDSA_NISTP521_SHA512,
     SignatureScheme::ECDSA_NISTP384_SHA384,
     SignatureScheme::ECDSA_NISTP256_SHA256,
-    SignatureScheme::SM2P256_SIG_SM3,
 ];
 
 static TLS12_RSA_SCHEMES: &[SignatureScheme] = &[
@@ -399,107 +383,4 @@ fn gcm_iv(write_iv: &[u8], explicit: &[u8]) -> Iv {
     iv[4..].copy_from_slice(explicit);
 
     Iv::new(iv)
-}
-
-#[allow(non_camel_case_types)]
-pub(crate) struct SM4_CFB;
-
-impl Tls12AeadAlgorithm for SM4_CFB {
-    fn decrypter(&self, dec_key: AeadKey, iv: &[u8]) -> Box<dyn MessageDecrypter> {
-        let dec_key = aead::LessSafeKey::new(
-            aead::UnboundKey::new(&aead::SM4_CFB, dec_key.as_ref()).unwrap(),
-        );
-        Box::new(CFBMessageDecrypter {
-            dec_key,
-            dec_iv: Iv::copy(iv),
-        })
-    }
-
-    fn encrypter(&self, enc_key: AeadKey, enc_iv: &[u8], _: &[u8]) -> Box<dyn MessageEncrypter> {
-        let enc_key = aead::LessSafeKey::new(
-            aead::UnboundKey::new(&aead::SM4_CFB, enc_key.as_ref()).unwrap(),
-        );
-        Box::new(CFBMessageEncrypter {
-            enc_key,
-            enc_iv: Iv::copy(enc_iv),
-        })
-    }
-
-    fn key_block_shape(&self) -> KeyBlockShape {
-        KeyBlockShape {
-            enc_key_len: 16,
-            fixed_iv_len: 4,
-            explicit_nonce_len: 8,
-        }
-    }
-
-    fn extract_keys(
-        &self,
-        key: AeadKey,
-        iv: &[u8],
-        explicit: &[u8],
-    ) -> Result<ConnectionTrafficSecrets, UnsupportedOperationError> {
-        Ok(ConnectionTrafficSecrets::Sm4Cfb {
-            key,
-            iv: gcm_iv(iv, explicit),
-        })
-    }
-}
-
-/// A `MessageEncrypter` for SM4_CFB ciphersuites.
-struct CFBMessageEncrypter {
-    enc_key: aead::LessSafeKey,
-    enc_iv: Iv,
-}
-
-/// A `MessageDecrypter` for SM4_CFB ciphersuites.
-struct CFBMessageDecrypter {
-    dec_key: aead::LessSafeKey,
-    dec_iv: Iv,
-}
-
-impl MessageEncrypter for CFBMessageEncrypter {
-    fn encrypt(&mut self, msg: BorrowedPlainMessage, seq: u64) -> Result<OpaqueMessage, Error> {
-        let nonce = aead::Nonce::assume_unique_for_key(Nonce::new(&self.enc_iv, seq).0);
-        let total_len = self.encrypted_payload_len(msg.payload.len()) + 1;
-        let aad = aead::Aad::from(make_tls13_aad(total_len));
-
-        let total_len = self.encrypted_payload_len(msg.payload.len());
-        let mut buf = Vec::with_capacity(total_len);
-        buf.extend_from_slice(&msg.payload);
-
-        self.enc_key
-            .seal_in_place_append_tag(nonce, aad, &mut buf)
-            .map_err(|_| Error::General("encrypt failed".into()))?;
-
-        Ok(OpaqueMessage::new(msg.typ, msg.version, buf))
-    }
-
-    fn encrypted_payload_len(&self, payload_len: usize) -> usize {
-        payload_len + self.enc_key.algorithm().tag_len()
-    }
-}
-
-impl MessageDecrypter for CFBMessageDecrypter {
-    fn decrypt(&mut self, mut msg: OpaqueMessage, seq: u64) -> Result<PlainMessage, Error> {
-        let payload = msg.payload_mut();
-
-        let nonce = aead::Nonce::assume_unique_for_key(Nonce::new(&self.dec_iv, seq).0);
-
-        let aad = aead::Aad::from(make_tls13_aad(payload.len()));
-
-        let plain_len = self
-            .dec_key
-            .open_in_place(nonce, aad, payload)
-            .map_err(|_| Error::DecryptError)?
-            .len();
-
-        if plain_len > MAX_FRAGMENT_LEN {
-            return Err(Error::PeerSentOversizedRecord);
-        }
-
-        payload.truncate(plain_len);
-
-        Ok(msg.into_plain_message())
-    }
 }
