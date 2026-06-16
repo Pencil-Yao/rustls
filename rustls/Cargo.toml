@@ -18,7 +18,12 @@ build = "build.rs"
 default = ["aws_lc_rs", "logging", "prefer-post-quantum", "std", "tls12"]
 
 aws-lc-rs = ["aws_lc_rs"] # Alias because Cargo features commonly use `-`
-aws_lc_rs = ["dep:aws-lc-rs", "webpki/aws-lc-rs", "aws-lc-rs/aws-lc-sys", "aws-lc-rs/prebuilt-nasm"]
+aws_lc_rs = [
+    "dep:aws-lc-rs",
+    "webpki/aws-lc-rs",
+    "aws-lc-rs/aws-lc-sys",
+    "aws-lc-rs/prebuilt-nasm",
+]
 brotli = ["dep:brotli", "dep:brotli-decompressor", "std"]
 custom-provider = []
 fips = ["aws_lc_rs", "aws-lc-rs?/fips", "webpki/aws-lc-rs-fips"]
@@ -118,9 +123,9 @@ rustdoc-args = ["--cfg", "rustls_docsrs"]
 
 [package.metadata.cargo_check_external_types]
 allowed_external_types = [
-  # ---
-  "rustls_pki_types",
-  "rustls_pki_types::*",
+    # ---
+    "rustls_pki_types",
+    "rustls_pki_types::*",
 ]
 
 [package.metadata.cargo-semver-checks.lints]
@@ -128,8 +133,8 @@ enum_no_repr_variant_discriminant_changed = "warn"
 
 [lints.rust]
 unexpected_cfgs = { level = "warn", check-cfg = [
-  "cfg(bench)",
-  "cfg(coverage_nightly)",
-  "cfg(read_buf)",
-  "cfg(rustls_docsrs)",
+    "cfg(bench)",
+    "cfg(coverage_nightly)",
+    "cfg(read_buf)",
+    "cfg(rustls_docsrs)",
 ] }
