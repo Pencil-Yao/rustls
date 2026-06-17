@@ -679,6 +679,7 @@ fn lookup_scheme(scheme: u16) -> SignatureScheme {
         0x0403 => SignatureScheme::ECDSA_NISTP256_SHA256,
         0x0503 => SignatureScheme::ECDSA_NISTP384_SHA384,
         0x0603 => SignatureScheme::ECDSA_NISTP521_SHA512,
+        0x0708 => SignatureScheme::ECDSA_SM2P256_SM3,
         0x0804 => SignatureScheme::RSA_PSS_SHA256,
         0x0805 => SignatureScheme::RSA_PSS_SHA384,
         0x0806 => SignatureScheme::RSA_PSS_SHA512,

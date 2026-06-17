@@ -16,6 +16,7 @@ enum_builder! {
         SHA256 => 0x04,
         SHA384 => 0x05,
         SHA512 => 0x06,
+        SM3 => 0x07,
     }
 }
 
