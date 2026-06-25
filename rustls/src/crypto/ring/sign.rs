@@ -306,6 +306,7 @@ impl SigningKey for EcdsaSigningKey {
         let id = match self.scheme {
             SignatureScheme::ECDSA_NISTP256_SHA256 => alg_id::ECDSA_P256,
             SignatureScheme::ECDSA_NISTP384_SHA384 => alg_id::ECDSA_P384,
+            SignatureScheme::ECDSA_SM2P256_SM3 => alg_id::ECDSA_SM2P256,
             _ => unreachable!(),
         };
 

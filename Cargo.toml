@@ -49,24 +49,16 @@ bencher = "0.1.5"
 brotli = { version = "8", default-features = false, features = ["std"] }
 brotli-decompressor = "5.0.0"
 byteorder = "1.4.3"
-chacha20poly1305 = { version = "0.10", default-features = false, features = [
-  "alloc",
-] }
+chacha20poly1305 = { version = "0.10", default-features = false, features = ["alloc"] }
 clap = { version = "4.3.21", features = ["derive", "env"] }
 crabgrind = "=0.1.9" # compatible with valgrind package on GHA ubuntu-latest
 criterion = "0.6"
 der = "0.7"
 ecdsa = "0.16.8"
 env_logger = "0.11"
-hashbrown = { version = "0.15", default-features = false, features = [
-  "default-hasher",
-  "inline-more",
-] }
+hashbrown = { version = "0.15", default-features = false, features = ["default-hasher", "inline-more"] }
 hex = "0.4"
-hickory-resolver = { version = "0.25", features = [
-  "https-aws-lc-rs",
-  "webpki-roots",
-] }
+hickory-resolver = { version = "0.25", features = ["https-aws-lc-rs", "webpki-roots"] }
 hmac = "0.12"
 hpke-rs = "0.6"
 hpke-rs-crypto = "0.6"
@@ -76,23 +68,16 @@ log = { version = "0.4.8" }
 macro_rules_attribute = "0.2"
 mio = { version = "1", features = ["net", "os-poll"] }
 num-bigint = "0.4.4"
-once_cell = { version = "1.16", default-features = false, features = [
-  "alloc",
-  "race",
-] }
+once_cell = { version = "1.16", default-features = false, features = ["alloc", "race"] }
 openssl = "0.10"
-p256 = { version = "0.13.2", default-features = false, features = [
-  "alloc",
-  "ecdsa",
-  "pkcs8",
-] }
+p256 = { version = "0.13.2", default-features = false, features = ["alloc", "ecdsa", "pkcs8"] }
 pkcs8 = "0.10.2"
-pki-types = { package = "rustls-pki-types", version = "1.12", features = [
+pki-types = { package = "rustls-pki-types", git = "https://github.com/Pencil-Yao/pki-types", branch = "260610-smx", features = [
   "alloc",
 ] }
 rand_core = { version = "0.6", features = ["getrandom"] }
 rayon = "1.7"
-rcgen = { version = "0.14", features = [
+rcgen = { git = "https://github.com/Pencil-Yao/rcgen", branch = "260610-smx", features = [
   "pem",
   "aws_lc_rs",
 ], default-features = false }
