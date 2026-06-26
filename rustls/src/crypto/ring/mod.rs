@@ -109,6 +109,7 @@ static SUPPORTED_SIG_ALGS: WebPkiSupportedAlgorithms = WebPkiSupportedAlgorithms
         webpki_algs::ECDSA_P256_SHA384,
         webpki_algs::ECDSA_P384_SHA256,
         webpki_algs::ECDSA_P384_SHA384,
+        webpki_algs::ECDSA_SM2P256_SM3,
         webpki_algs::ED25519,
         webpki_algs::RSA_PSS_2048_8192_SHA256_LEGACY_KEY,
         webpki_algs::RSA_PSS_2048_8192_SHA384_LEGACY_KEY,
@@ -135,6 +136,10 @@ static SUPPORTED_SIG_ALGS: WebPkiSupportedAlgorithms = WebPkiSupportedAlgorithms
                 webpki_algs::ECDSA_P256_SHA256,
                 webpki_algs::ECDSA_P384_SHA256,
             ],
+        ),
+        (
+            SignatureScheme::ECDSA_SM2P256_SM3,
+            &[webpki_algs::ECDSA_SM2P256_SM3],
         ),
         (SignatureScheme::ED25519, &[webpki_algs::ED25519]),
         (
